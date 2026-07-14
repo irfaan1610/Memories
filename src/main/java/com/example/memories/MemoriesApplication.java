@@ -11,11 +11,13 @@ public class MemoriesApplication {
     public static void main(String[] args) {
         SpringApplication.run(MemoriesApplication.class, args);
     }
+@Bean
+CommandLineRunner initDatabase(StoryRepository repo) {
+    return args -> {
 
-    @Bean
-    CommandLineRunner initDatabase(StoryRepository repo) {
-        return args -> {
-        	// Predefined stories (no user ID)
+        if (repo.count() > 0) {
+            return;
+        }
             repo.save(new Story("Sunset at Beach", "Witnessed a beautiful sunset.", 12.9279, 80.2496, "sunset,beach"));
             repo.save(new Story("Rainy Walk", "Enjoyed walking in the rain.", 13.0827, 80.2707, "rain,nature"));
             repo.save(new Story("City Lights", "The city at night is mesmerizing.", 12.9716, 77.5946, "night,city"));
@@ -108,7 +110,6 @@ public class MemoriesApplication {
             repo.save(new Story("Doha Skyline", "Modern towers meet desert.", 25.276987, 51.5200, "skyline,qatar"));
             repo.save(new Story("Casablanca Coast", "Mediterranean charm.", 33.5731, -7.5898, "coast,morocco"));
             repo.save(new Story("Antarctic Ice", "Research base tour.", -75.250973, -0.071389, "ice,extreme"));
-            // ...keep all your other repo.save(...) calls exactly as you already had them...
         };
     }
 }
